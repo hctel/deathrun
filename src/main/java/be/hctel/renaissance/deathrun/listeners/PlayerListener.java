@@ -95,7 +95,7 @@ public class PlayerListener implements Listener {
 	@EventHandler
 	public void onChat(AsyncPlayerChatEvent e) {
 		e.setCancelled(true);
-		plugin.getServer().broadcastMessage(String.format("<%s> %s", e.getPlayer().getDisplayName(), e.getMessage()));
+		plugin.getServer().broadcastMessage(String.format("%s §8>> %s", e.getPlayer().getDisplayName(), e.getMessage()));
 	}
 	
 	@EventHandler
