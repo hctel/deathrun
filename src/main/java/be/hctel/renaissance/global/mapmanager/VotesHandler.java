@@ -46,7 +46,13 @@ public class VotesHandler {
 				GameMap map = plugin.mapManager.getMap(plugin.getServer().getWorld("DR_Alaran_Ruins"));
 				a.add(map);
 				votes.put(map, 0);
-			continue;
+				continue;
+			}
+			if(i == 1) {
+				GameMap map = plugin.mapManager.getMap(plugin.getServer().getWorld("DR_Alien_Facility"));
+				a.add(map);
+				votes.put(map, 0);
+				continue;
 			}
 			a.add(b);
 			votes.put(b, 0);
