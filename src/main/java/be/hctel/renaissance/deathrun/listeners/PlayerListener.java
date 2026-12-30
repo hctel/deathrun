@@ -168,6 +168,10 @@ public class PlayerListener implements Listener {
 					e.setCancelled(true);
 					break;
 				}
+				case LAVA:
+					if(plugin.mainGameEngine.isGameOngoing()) {
+						plugin.mainGameEngine.killPlayer((Player) e.getEntity());
+					}
 				default: break;
 			}
 		}
