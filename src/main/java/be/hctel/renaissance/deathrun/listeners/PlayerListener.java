@@ -13,6 +13,7 @@ import org.bukkit.entity.Giant;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -104,6 +105,11 @@ public class PlayerListener implements Listener {
 	
 	@EventHandler
 	public void onInteract(PlayerInteractEvent e) {
+		if(e.getAction() == Action.PHYSICAL) {
+			if(e.getClickedBlock().getType().toString().contains("_PRESSURE_PLATE")) {
+				plugin.mapManager.getMap(e.getPlayer().getWorld()).checkTeleportDeath(e.getPlayer(), e.getClickedBlock());
+			}
+		}
 		if(e.getItem() != null) {
 			Player player = e.getPlayer();
 			if(e.getItem().getItemMeta().getDisplayName().contains("Strafe") && e.getItem().getType() == Material.PLAYER_HEAD) {

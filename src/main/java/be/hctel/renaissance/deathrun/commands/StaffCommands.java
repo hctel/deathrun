@@ -224,6 +224,25 @@ public class StaffCommands implements CommandExecutor {
 					}
 				}.runTaskLater(plugin, 60L);
 			}
+			if(command.getName().equalsIgnoreCase("tper")) {
+				if(args.length == 1) {
+					switch(args[0].toUpperCase()) {
+					case "PLATE":
+						Block b = player.getTargetBlockExact(6);
+						if(b != null) {
+							if(b.getType().toString().endsWith("_PRESSURE_PLATE")) {
+								plugin.mapManager.getMap(player.getWorld()).newTeleporter(player, b);
+							} else
+								player.sendMessage(plugin.header + "§cTargeted block MUST be some sort of pressure plate.");
+						}
+						return true;
+					case "DESTINATION":
+						plugin.mapManager.getMap(player.getWorld()).newTeleporter(player, player.getLocation());
+						return true;
+					}
+				}
+				player.sendMessage(plugin.header + "§cPlease specify either PLATE or DESTINATION.");
+			}
 		}
 		return false;
 	}

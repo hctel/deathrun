@@ -4,10 +4,13 @@ import java.util.ArrayList;
 
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
+import org.json.JSONArray;
 import org.json.JSONObject;
-import org.mvplugins.multiverse.external.minidev.json.JSONArray;
 
 import be.hctel.renaissance.deathrun.misc.Checkpoint;
+import be.hctel.renaissance.deathrun.misc.DeathTeleporterManager;
 
 /**
  * 
@@ -20,6 +23,7 @@ public class GameMap {
 	private JSONObject worldConfig;
 	
 	private ArrayList<Checkpoint> checkpoints = new ArrayList<Checkpoint>();
+	private DeathTeleporterManager deathTeleporters;
 	
 	/**
 	 * This object represents a Game Map world.
@@ -31,6 +35,7 @@ public class GameMap {
 		this.world = world;
 		this.spawnLocation = spawnLocation;
 		this.worldConfig = worldConfig;
+		this.deathTeleporters = new DeathTeleporterManager();
 		if(worldConfig.has("checkpoints")) {
 			for(Object O : worldConfig.getJSONArray("checkpoints")) {
 				if(O instanceof JSONObject) {
@@ -38,6 +43,11 @@ public class GameMap {
 				}
 			}
 		} else worldConfig.put("checkpoints", new JSONArray());
+		if(worldConfig.has("teleporters")) {
+			if(worldConfig.get("teleporters") instanceof JSONArray) {
+				deathTeleporters.loadFromJsonArray(worldConfig.getJSONArray("teleporters"));
+			}
+		}
 	}
 	
 	/**
@@ -87,5 +97,19 @@ public class GameMap {
 	public void addCheckpoint(Checkpoint cp) {
 		checkpoints.add(cp);
 		worldConfig.getJSONArray("checkpoints").put(cp.getSaveJson());
+	}
+	
+	public void newTeleporter(Player player, Block teleporterBlock) {
+		if(deathTeleporters.newTeleporter(player, teleporterBlock))
+			worldConfig.put("teleporters", deathTeleporters.getJsonArray());
+	}
+	
+	public void newTeleporter(Player player, Location targetLocation) {
+		if(deathTeleporters.newTeleporter(player, targetLocation))
+			worldConfig.put("teleporters", deathTeleporters.getJsonArray());
+	}
+	
+	public boolean checkTeleportDeath(Player player, Block block) {
+		return deathTeleporters.teleport(player, block);
 	}
 }

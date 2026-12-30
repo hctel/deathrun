@@ -112,6 +112,8 @@ public class DeathRun extends JavaPlugin {
 		getCommand("ssw").setExecutor(staffCommands);
 		getCommand("tsw").setExecutor(staffCommands);
 		getCommand("vote").setExecutor(voteCommand);
+		getCommand("tper").setExecutor(staffCommands);
+		getCommand("tper").setTabCompleter(staffCompleter);
 		
 	}
 	

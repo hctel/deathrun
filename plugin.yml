@@ -67,3 +67,7 @@ commands:
     permission: dr.basic
     description: Registers or shows votes
     aliases: [v, votes]
+  tper:
+    usage: /tper <PLATE|DESTINATION>
+    permission: dr.admin
+    description: Defines a teleporter plate or destination 
