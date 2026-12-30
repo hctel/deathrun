@@ -173,6 +173,8 @@ public class MainGameEngine {
 							gameStartEpoch = System.currentTimeMillis();
 							scoreboards.get(P).addReceiver(P);
 							P.sendTitle("§c§l< RUN! >", "§3The game has BEGUN!", 0, 70, 20);
+							if(getRole(P) == Role.DEATH)
+								P.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 2, true, false));
 						}
 						if(timer == 60) {
 							P.sendMessage(plugin.header + "§aGame ends in 60 seconds!");
